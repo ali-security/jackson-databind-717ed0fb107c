@@ -101,6 +101,7 @@ public abstract class DeserializationContext
     protected final int _featureFlags;
 
     protected int _primitiveRecursionDepth;
+    protected int _objectRecursionDepth;
     /**
      * Capabilities of the input format.
      *
@@ -177,6 +178,7 @@ public abstract class DeserializationContext
         _cache = cache;
         _featureFlags = 0;
         _primitiveRecursionDepth = 0;
+        _objectRecursionDepth = 0;
         _readCapabilities = null;
         _config = null;
         _injectableValues = null;
@@ -193,6 +195,7 @@ public abstract class DeserializationContext
         _config = src._config;
         _featureFlags = src._featureFlags;
         _primitiveRecursionDepth = 0;
+        _objectRecursionDepth = 0;
         _readCapabilities = src._readCapabilities;
         _view = src._view;
         _parser = src._parser;
@@ -217,6 +220,7 @@ public abstract class DeserializationContext
         _config = config;
         _featureFlags = config.getDeserializationFeatures();
          _primitiveRecursionDepth = 0;
+        _objectRecursionDepth = 0;
         _view = config.getActiveView();
         _parser = p;
         _injectableValues = injectableValues;
@@ -239,6 +243,7 @@ public abstract class DeserializationContext
         _config = config;
         _featureFlags = config.getDeserializationFeatures();
          _primitiveRecursionDepth = 0;
+        _objectRecursionDepth = 0;
         _view = null;
         _parser = null;
         _injectableValues = null;
@@ -255,6 +260,7 @@ public abstract class DeserializationContext
         _config = src._config;
         _featureFlags = src._featureFlags;
          _primitiveRecursionDepth = 0;
+        _objectRecursionDepth = 0;
         _readCapabilities = src._readCapabilities;
         _view = src._view;
         _injectableValues = null;
@@ -388,6 +394,18 @@ public abstract class DeserializationContext
          *   let's use a local copy of feature settings:
          */
         return (_featureFlags & feat.getMask()) != 0;
+    }
+
+    public final int getObjectRecursionDepth(){
+        return _objectRecursionDepth;
+    }
+
+    public final void incObjectRecursionDepth() {
+        _objectRecursionDepth += 1;
+    }
+
+    public final void resetObjectRecursionDepth() {
+        _objectRecursionDepth = 0;
     }
 
     public final int getPrimitiveRecursionDepth(){
